@@ -1,0 +1,27 @@
+# Local extracts and secrets
+data/
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Databricks / IDE
+.databricks/
+.databricks-login.json
+.idea/
+.vscode/
+*.iml

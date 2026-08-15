@@ -1,0 +1,18 @@
+[
+  {
+    "deliveryDate": "2026-08-15",
+    "hourEnding": "1300",
+    "settlementPoint": "HB_NORTH",
+    "settlementPointType": "HU",
+    "settlementPointPrice": 27.80,
+    "DSTFlag": "N"
+  },
+  {
+    "deliveryDate": "2026-08-15",
+    "hourEnding": "1400",
+    "settlementPoint": "HB_NORTH",
+    "settlementPointType": "HU",
+    "settlementPointPrice": 31.15,
+    "DSTFlag": "N"
+  }
+]

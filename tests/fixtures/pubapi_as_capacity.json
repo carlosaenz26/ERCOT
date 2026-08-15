@@ -1,0 +1,20 @@
+[
+  {
+    "SCEDTimestamp": "2026-08-14T13:00:00",
+    "RepeatedHourFlag": "N",
+    "ASType": "REGUP",
+    "MCPC": 4.25
+  },
+  {
+    "SCEDTimestamp": "2026-08-14T13:00:00",
+    "RepeatedHourFlag": "N",
+    "ASType": "REGDN",
+    "MCPC": 1.10
+  },
+  {
+    "SCEDTimestamp": "2026-08-14T13:00:00",
+    "RepeatedHourFlag": "N",
+    "ASType": "ECRSM",
+    "MCPC": 2.40
+  }
+]

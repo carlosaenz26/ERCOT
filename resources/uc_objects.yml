@@ -1,0 +1,32 @@
+resources:
+  schemas:
+    bronze:
+      catalog_name: ${var.catalog}
+      name: ${var.bronze_schema}
+      comment: Raw ERCOT landing and Auto Loader bronze tables
+    silver:
+      catalog_name: ${var.catalog}
+      name: ${var.silver_schema}
+      comment: Cleaned, time-aligned ERCOT facts
+    gold:
+      catalog_name: ${var.catalog}
+      name: ${var.gold_schema}
+      comment: Feature tables for dispatch and financial models
+    ops:
+      catalog_name: ${var.catalog}
+      name: ${var.ops_schema}
+      comment: Ingest checkpoints, run logs, pipeline event log
+
+  volumes:
+    landing:
+      catalog_name: ${var.catalog}
+      schema_name: ${var.bronze_schema}
+      name: landing
+      volume_type: MANAGED
+      comment: Append-only JSONL extracts consumed by Auto Loader
+    checkpoints:
+      catalog_name: ${var.catalog}
+      schema_name: ${var.ops_schema}
+      name: checkpoints
+      volume_type: MANAGED
+      comment: Per-dataset watermarks for incremental PubAPI pulls

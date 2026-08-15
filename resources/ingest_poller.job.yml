@@ -1,0 +1,41 @@
+resources:
+  jobs:
+    ercot_rt_ingest:
+      name: "[${bundle.target}] ercot_rt_ingest"
+      max_concurrent_runs: 1
+      schedule:
+        quartz_cron_expression: "0 0/5 * * * ?"
+        timezone_id: America/Chicago
+        pause_status: PAUSED
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: bronze_schema
+          default: ${var.bronze_schema}
+        - name: ops_schema
+          default: ${var.ops_schema}
+      tasks:
+        - task_key: poll_ercot
+          spark_python_task:
+            python_file: ../src/ercot_ingest/jobs/poller_main.py
+          environment_key: ingest_env
+          timeout_seconds: 240
+
+        - task_key: refresh_medallion
+          depends_on:
+            - task_key: poll_ercot
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.ercot_medallion.id}
+            full_refresh: false
+
+      environments:
+        - environment_key: ingest_env
+          spec:
+            environment_version: "3"
+            dependencies:
+              - --editable ${workspace.file_path}
+
+      tags:
+        market: ercot
+        domain: bess
+        layer: ingest

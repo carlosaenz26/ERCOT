@@ -1,0 +1,26 @@
+{
+  "lastUpdated": "2026-08-14 13:00:12",
+  "data": [
+    {
+      "epoch": 1755190500000,
+      "demand": 61234.1,
+      "forecast": 0,
+      "capacity": 70111.0,
+      "available": 73400.5
+    },
+    {
+      "epoch": 1755190800000,
+      "demand": 61410.8,
+      "forecast": 0,
+      "capacity": 70150.0,
+      "available": 73380.2
+    },
+    {
+      "epoch": 1755191100000,
+      "demand": 64000.0,
+      "forecast": 1,
+      "capacity": 70500.0,
+      "available": 73200.0
+    }
+  ]
+}

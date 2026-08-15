@@ -1,0 +1,23 @@
+[
+  {
+    "SCEDTimestamp": "2026-08-14T12:55:00",
+    "RepeatedHourFlag": "N",
+    "SettlementPoint": "HB_NORTH",
+    "SettlementPointType": "HU",
+    "LMP": 28.41
+  },
+  {
+    "SCEDTimestamp": "2026-08-14T12:55:00",
+    "RepeatedHourFlag": "N",
+    "SettlementPoint": "HB_HOUSTON",
+    "SettlementPointType": "HU",
+    "LMP": 31.07
+  },
+  {
+    "SCEDTimestamp": "2026-08-14T13:00:00",
+    "RepeatedHourFlag": "N",
+    "SettlementPoint": "HB_NORTH",
+    "SettlementPointType": "HU",
+    "LMP": 29.12
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "previousDay": {
+    "data": [
+      {
+        "timestamp": "2026-08-13 23:55:00-0500",
+        "totalCharging": 812.4,
+        "totalDischarging": 210.1,
+        "netOutput": -602.3,
+        "dstFlag": "N"
+      }
+    ]
+  },
+  "currentDay": {
+    "data": [
+      {
+        "timestamp": "2026-08-14 12:55:00-0500",
+        "totalCharging": 150.0,
+        "totalDischarging": 980.5,
+        "netOutput": 830.5,
+        "dstFlag": "N"
+      },
+      {
+        "timestamp": "2026-08-14 13:00:00-0500",
+        "totalCharging": 140.2,
+        "totalDischarging": 910.0,
+        "netOutput": 769.8,
+        "dstFlag": "N"
+      }
+    ]
+  }
+}

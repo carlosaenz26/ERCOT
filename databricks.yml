@@ -1,0 +1,54 @@
+bundle:
+  name: ercot-bess
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog for the BESS platform
+    default: engie_ercot
+  bronze_schema:
+    default: bronze
+  silver_schema:
+    default: silver
+  gold_schema:
+    default: gold
+  ops_schema:
+    default: ops
+  workspace_host:
+    description: Databricks workspace URL
+    default: https://adb-0000000000000000.00.azuredatabricks.net
+
+targets:
+  dev:
+    default: true
+    mode: development
+    workspace:
+      host: ${var.workspace_host}
+    variables:
+      catalog: engie_ercot_dev
+
+  staging:
+    mode: development
+    workspace:
+      host: ${var.workspace_host}
+    variables:
+      catalog: engie_ercot_staging
+
+  prod:
+    mode: production
+    workspace:
+      host: ${var.workspace_host}
+    variables:
+      catalog: engie_ercot
+    resources:
+      pipelines:
+        ercot_medallion:
+          development: false
+      jobs:
+        ercot_rt_ingest:
+          schedule:
+            quartz_cron_expression: "0 0/5 * * * ?"
+            timezone_id: America/Chicago
+            pause_status: UNPAUSED

@@ -1,0 +1,11 @@
+[
+  {
+    "SCEDTimestamp": "2026-08-14T13:00:00",
+    "ConstraintID": "1001",
+    "ConstraintName": "WESTEX_EXPORT",
+    "ContingencyName": "BASE",
+    "ShadowPrice": 12.5,
+    "Limit": 800.0,
+    "Value": 800.0
+  }
+]

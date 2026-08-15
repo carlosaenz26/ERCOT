@@ -1,0 +1,28 @@
+resources:
+  pipelines:
+    ercot_medallion:
+      name: "[${bundle.target}] ercot_medallion"
+      catalog: ${var.catalog}
+      schema: ${var.bronze_schema}
+      serverless: true
+      photon: true
+      continuous: false
+      development: true
+      channel: CURRENT
+      root_path: ../src/pipelines/medallion
+      libraries:
+        - glob:
+            include: ../src/pipelines/medallion/transformations/**
+      configuration:
+        catalog: ${var.catalog}
+        bronze_schema: ${var.bronze_schema}
+        silver_schema: ${var.silver_schema}
+        gold_schema: ${var.gold_schema}
+        landing_uri: /Volumes/${var.catalog}/${var.bronze_schema}/landing
+      environment:
+        dependencies:
+          - --editable ${workspace.file_path}
+      event_log:
+        catalog: ${var.catalog}
+        schema: ${var.ops_schema}
+        name: ercot_medallion_events

@@ -1,0 +1,20 @@
+[
+  {
+    "deliveryDate": "2026-08-14",
+    "deliveryHour": 13,
+    "deliveryInterval": 4,
+    "settlementPointName": "HB_NORTH",
+    "settlementPointType": "HU",
+    "settlementPointPrice": 29.55,
+    "DSTFlag": "N"
+  },
+  {
+    "deliveryDate": "2026-08-14",
+    "deliveryHour": 13,
+    "deliveryInterval": 4,
+    "settlementPointName": "LZ_HOUSTON",
+    "settlementPointType": "LZ",
+    "settlementPointPrice": 33.10,
+    "DSTFlag": "N"
+  }
+]

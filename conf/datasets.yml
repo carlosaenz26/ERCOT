@@ -1,0 +1,175 @@
+# ERCOT dataset registry.
+# Adding a product is a YAML change: the poller, landing layout, and bronze Auto Loader
+# stay the same. Silver parsers are added only when a typed contract is needed.
+iso: ercot
+timezone: US/Central
+default_page_size: 10000
+default_overlap_minutes: 10
+
+datasets:
+  - id: rt_lmp_settlement_point
+    domain: lmp
+    description: SCED LMPs at resource nodes, load zones, and trading hubs (5-minute).
+    emil: NP6-788-CD
+    cadence_minutes: 5
+    enabled: true
+    primary_source: pubapi
+    fallback_source: replay
+    pubapi:
+      endpoint: /np6-788-cd/lmp_node_zone_hub
+      incremental_field: SCEDTimestamp
+      param_from: SCEDTimestampFrom
+      param_to: SCEDTimestampTo
+      first_lookback_minutes: 120
+    replay:
+      fixture: pubapi_lmp.json
+    contract:
+      grain: [sced_timestamp, settlement_point]
+      units:
+        lmp: USD/MWh
+    silver_table: rt_lmp_settlement_point
+
+  - id: rt_spp_15min
+    domain: lmp
+    description: Real-time settlement point prices produced from SCED LMPs every 15 minutes.
+    emil: NP6-905-CD
+    cadence_minutes: 15
+    enabled: true
+    primary_source: pubapi
+    fallback_source: replay
+    pubapi:
+      endpoint: /np6-905-cd/spp_node_zone_hub
+      incremental_field: deliveryDate
+      param_from: deliveryDateFrom
+      param_to: deliveryDateTo
+      first_lookback_minutes: 1440
+      date_only: true
+    replay:
+      fixture: pubapi_spp.json
+    contract:
+      grain: [interval_start, settlement_point]
+      units:
+        spp: USD/MWh
+    silver_table: rt_spp_15min
+
+  - id: rt_as_capacity_sced
+    domain: ancillary
+    description: RTC+B real-time clearing prices for capacity by SCED interval.
+    emil: NP6-332-CD
+    cadence_minutes: 5
+    enabled: true
+    primary_source: pubapi
+    fallback_source: replay
+    pubapi:
+      endpoint: /np6-332-cd/rt_clearing_prices_capacity_sced
+      incremental_field: SCEDTimestamp
+      param_from: SCEDTimestampFrom
+      param_to: SCEDTimestampTo
+      first_lookback_minutes: 120
+    replay:
+      fixture: pubapi_as_capacity.json
+    contract:
+      grain: [sced_timestamp, as_type]
+      units:
+        mcpc: USD/MW
+    silver_table: rt_as_capacity_sced
+
+  - id: dam_spp
+    domain: lmp
+    description: Day-ahead settlement point prices (hourly).
+    emil: NP4-190-CD
+    cadence_minutes: 60
+    enabled: true
+    primary_source: pubapi
+    fallback_source: replay
+    pubapi:
+      endpoint: /np4-190-cd/dam_stlmnt_pnt_prices
+      incremental_field: deliveryDate
+      param_from: deliveryDateFrom
+      param_to: deliveryDateTo
+      first_lookback_minutes: 2880
+      date_only: true
+    replay:
+      fixture: pubapi_dam_spp.json
+    contract:
+      grain: [interval_start, settlement_point]
+      units:
+        spp: USD/MWh
+    silver_table: dam_spp
+
+  - id: rt_shadow_prices
+    domain: congestion
+    description: SCED shadow prices and binding transmission constraints.
+    emil: NP6-86-CD
+    cadence_minutes: 5
+    enabled: true
+    primary_source: pubapi
+    fallback_source: replay
+    pubapi:
+      endpoint: /np6-86-cd/shdw_prices_bnd_trns_const
+      incremental_field: SCEDTimestamp
+      param_from: SCEDTimestampFrom
+      param_to: SCEDTimestampTo
+      first_lookback_minutes: 120
+    replay:
+      fixture: pubapi_shadow.json
+    contract:
+      grain: [sced_timestamp, constraint_id]
+    silver_table: rt_shadow_prices
+
+  - id: rt_load_supply_demand
+    domain: load
+    description: 5-minute system demand, committed capacity, and available capacity.
+    cadence_minutes: 5
+    enabled: true
+    primary_source: dashboard
+    fallback_source: replay
+    dashboard:
+      url: https://www.ercot.com/api/1/services/read/dashboards/supply-demand.json
+      referer: https://www.ercot.com/gridmktinfo/dashboards/supplyanddemand
+    replay:
+      fixture: supply_demand.json
+    contract:
+      grain: [interval_start]
+      units:
+        demand: MW
+        capacity: MW
+    silver_table: rt_load_supply_demand
+
+  - id: rt_fuel_mix
+    domain: generation
+    description: 5-minute generation by fuel, including Power Storage.
+    cadence_minutes: 5
+    enabled: true
+    primary_source: dashboard
+    fallback_source: replay
+    dashboard:
+      url: https://www.ercot.com/api/1/services/read/dashboards/fuel-mix.json
+      referer: https://www.ercot.com/gridmktinfo/dashboards/fuelmix
+    replay:
+      fixture: fuel_mix.json
+    contract:
+      grain: [interval_start, fuel]
+      units:
+        generation: MW
+    silver_table: rt_fuel_mix
+
+  - id: rt_energy_storage
+    domain: battery
+    description: System-wide ESR charging, discharging, and net output.
+    cadence_minutes: 5
+    enabled: true
+    primary_source: dashboard
+    fallback_source: replay
+    dashboard:
+      url: https://www.ercot.com/api/1/services/read/dashboards/energy-storage-resources.json
+      referer: https://www.ercot.com/gridmktinfo/dashboards/energystorage
+    replay:
+      fixture: energy_storage.json
+    contract:
+      grain: [interval_start]
+      units:
+        charging: MW
+        discharging: MW
+        net_output: MW
+    silver_table: rt_energy_storage
